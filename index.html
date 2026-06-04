@@ -1,0 +1,1599 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>蝉圈圈内容中心 - 竞对内容</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/element-plus@2.11.8/dist/index.css" />
+    <style>
+      :root {
+        --primary: #ff7752;
+        --primary-hover: #ff9275;
+        --primary-active: #e56b4a;
+        --primary-subtle: #fff8f6;
+        --primary-pale: #fff1ee;
+        --primary-border: #ffe4dc;
+        --page-bg: #f7f8fa;
+        --line: #e5e6ec;
+        --line-soft: #f2f3f5;
+        --text: #1d2129;
+        --text-2: #4e5969;
+        --text-3: #86909c;
+        --text-4: #99a1af;
+        --el-color-primary: var(--primary);
+        --el-color-primary-light-3: var(--primary-hover);
+        --el-color-primary-light-5: #ffbba9;
+        --el-color-primary-light-7: #ffd6cb;
+        --el-color-primary-light-8: var(--primary-border);
+        --el-color-primary-light-9: var(--primary-subtle);
+        --el-color-primary-dark-2: var(--primary-active);
+        --el-border-color: var(--line);
+        --el-border-color-hover: var(--primary-hover);
+        --el-text-color-primary: var(--text);
+        --el-text-color-regular: var(--text-2);
+        --el-text-color-secondary: var(--text-3);
+        --el-fill-color-light: var(--page-bg);
+        --el-fill-color-blank: #fff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--page-bg);
+        color: var(--text);
+        font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        letter-spacing: 0;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      #app {
+        min-width: 1440px;
+        min-height: 1348px;
+      }
+
+      .shell {
+        width: 1440px;
+        min-height: 1348px;
+        margin: 0 auto;
+        background: var(--page-bg);
+      }
+
+      .topbar {
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px 0 28px;
+        background: #fff;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.04);
+        position: sticky;
+        top: 0;
+        z-index: 8;
+      }
+
+      .top-left,
+      .top-right,
+      .nav-tabs,
+      .org-box,
+      .top-actions {
+        display: flex;
+        align-items: center;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 168px;
+      }
+
+      .logo-img {
+        width: 84px;
+        height: 28px;
+        display: block;
+        position: relative;
+        flex: 0 0 auto;
+      }
+
+      .logo-img img {
+        position: absolute;
+        display: block;
+        object-fit: contain;
+      }
+
+      .logo-mark-real {
+        left: 0;
+        top: 0;
+        width: 27px;
+        height: 28px;
+      }
+
+      .logo-text-real {
+        left: 32px;
+        top: 5px;
+        width: 52px;
+        height: 18px;
+      }
+
+      .product-switch {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        color: var(--text-2);
+        font-size: 12px;
+      }
+
+      .top-separator {
+        width: 1px;
+        height: 22px;
+        background: var(--line-soft);
+        margin: 0 24px;
+      }
+
+      .nav-tabs {
+        gap: 32px;
+      }
+
+      .nav-item {
+        height: 60px;
+        display: flex;
+        align-items: center;
+        position: relative;
+        color: var(--text-2);
+        font-size: 14px;
+        gap: 4px;
+        cursor: pointer;
+      }
+
+      .nav-caret {
+        width: 6px;
+        height: 10px;
+        display: block;
+        object-fit: contain;
+        transform: rotate(90deg);
+        transform-origin: center;
+        opacity: 0.95;
+      }
+
+      .nav-item.active {
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      .nav-item.active::after {
+        content: "";
+        position: absolute;
+        width: 32px;
+        height: 3px;
+        border-radius: 2px 2px 0 0;
+        left: 50%;
+        bottom: 0;
+        transform: translateX(-50%);
+        background: var(--text);
+      }
+
+      .top-right {
+        gap: 22px;
+        flex: 0 0 auto;
+        min-width: 430px;
+        justify-content: flex-end;
+      }
+
+      .top-actions {
+        gap: 10px;
+        flex: 0 0 auto;
+      }
+
+      .top-actions .user-avatar {
+        margin-left: 6px;
+      }
+
+      .org-box {
+        gap: 4px;
+        color: var(--text-2);
+        font-size: 14px;
+        max-width: 190px;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+
+      .org-name {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .edition {
+        width: 36px;
+        height: 16px;
+        border-radius: 24px 100px 100px 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        line-height: 12px;
+        background: linear-gradient(111deg, #6b6762 10%, #1d1d1d 100%);
+        color: #ffd0b2;
+      }
+
+      .invite {
+        height: 32px;
+        padding: 0 16px;
+        border-radius: 100px;
+        border: 1px solid var(--primary);
+        color: var(--primary);
+        background: var(--primary-subtle);
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .round-action {
+        width: 32px;
+        height: 32px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: #fff;
+        color: #64748b;
+        display: grid;
+        place-items: center;
+        position: relative;
+        padding: 0;
+      }
+
+      .round-action img {
+        width: 16px;
+        height: 16px;
+        display: block;
+      }
+
+      .badge-dot {
+        position: absolute;
+        top: -6px;
+        right: -8px;
+        min-width: 30px;
+        height: 16px;
+        padding: 0 4px;
+        border-radius: 100px;
+        background: #f54b45;
+        color: #fff;
+        font-size: 12px;
+        line-height: 16px;
+        text-align: center;
+      }
+
+      .user-avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 1px solid var(--line);
+      }
+
+      .user-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .page {
+        display: grid;
+        grid-template-columns: 204px 1fr;
+        min-height: 1288px;
+      }
+
+      .sidebar {
+        background: #fff;
+        padding: 24px 0;
+        color: var(--text-2);
+      }
+
+      .quick {
+        padding: 0 28px 16px;
+      }
+
+      .quick-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: var(--text-3);
+        font-size: 12px;
+        line-height: 16px;
+        margin-bottom: 12px;
+      }
+
+      .quick-grid {
+        display: grid;
+        grid-template-columns: 69px 69px;
+        gap: 10px 8px;
+      }
+
+      .quick-btn {
+        height: 24px;
+        border: 0;
+        border-radius: 4px;
+        color: var(--text-2);
+        font-size: 12px;
+        background: linear-gradient(136deg, #fff 7%, #f7f8fa 63%);
+      }
+
+      .quick-btn.active {
+        color: var(--text);
+        font-weight: 500;
+        border: 1px solid var(--line-soft);
+      }
+
+      .side-line {
+        height: 1px;
+        background: var(--line-soft);
+        margin: 0 28px 24px;
+      }
+
+      .side-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .side-main {
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 26px;
+        color: var(--text-2);
+        font-size: 14px;
+        font-weight: 500;
+        position: relative;
+      }
+
+      .side-main.current {
+        color: var(--primary);
+      }
+
+      .side-label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .side-icon {
+        width: 18px;
+        height: 18px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+      }
+
+      .side-icon img,
+      .arrow-icon {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: contain;
+      }
+
+      .side-icon .side-insight-img,
+      .side-icon .side-assets-img {
+        width: 18px;
+        height: 18px;
+      }
+
+      .side-icon .side-ai-img {
+        width: 20px;
+        height: 20px;
+      }
+
+      .side-icon .side-assets-img {
+        transform: none;
+        transform-origin: center;
+      }
+
+      .side-icon.active-content-icon {
+        position: relative;
+        overflow: visible;
+      }
+
+      .side-icon.active-content-icon img {
+        position: absolute;
+        width: 34px;
+        height: 34px;
+        left: -8px;
+        top: -8px;
+        max-width: none;
+      }
+
+      .side-new {
+        position: absolute;
+        left: 102px;
+        top: -5px;
+        height: 16px;
+        padding: 0 4px;
+        border-radius: 12px 32px 32px 0;
+        background: #f54b45;
+        color: #fff;
+        font-size: 10px;
+        line-height: 16px;
+      }
+
+      .side-sub {
+        height: 40px;
+        margin-left: 16px;
+        margin-right: 18px;
+        padding-left: 42px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        font-size: 13px;
+        color: var(--text-2);
+      }
+
+      .side-sub.active {
+        background: var(--primary-subtle);
+        color: var(--primary);
+      }
+
+      .content {
+        position: relative;
+        padding: 24px;
+        overflow: hidden;
+      }
+
+      .content::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1236px;
+        height: 697px;
+        background: url("./assets/page-bg-illustration.png") left top / 1236px 697px no-repeat;
+        pointer-events: none;
+      }
+
+      .content > * {
+        position: relative;
+      }
+
+      .feature-switch {
+        height: 44px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        border: 1px solid #fff;
+        border-radius: 32px;
+        background: #fff;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.02);
+        margin-bottom: 16px;
+      }
+
+      .feature-pill {
+        height: 36px;
+        border: 0;
+        border-radius: 32px;
+        padding: 0 16px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: transparent;
+        color: var(--text-2);
+        font-size: 14px;
+      }
+
+      .feature-pill img {
+        width: 20px;
+        height: 20px;
+        flex: 0 0 auto;
+      }
+
+      .live-icon {
+        width: 20px;
+        height: 20px;
+        position: relative;
+        display: inline-block;
+        flex: 0 0 auto;
+        opacity: 0.6;
+      }
+
+      .live-icon img {
+        position: absolute;
+        display: block;
+        object-fit: contain;
+        max-width: none;
+      }
+
+      .live-icon .live-top {
+        left: 7.08px;
+        top: 1.66px;
+        width: 5.84px;
+        height: 5.84px;
+      }
+
+      .live-icon .live-left {
+        left: 1.66px;
+        top: 10.42px;
+        width: 7.5px;
+        height: 6.68px;
+      }
+
+      .live-icon .live-right {
+        left: 11.99px;
+        top: 11.19px;
+        width: 5.1px;
+        height: 5.35px;
+      }
+
+      .feature-pill.active {
+        background: var(--page-bg);
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      .coming {
+        margin-left: 4px;
+        height: 16px;
+        padding: 2px 4px;
+        border-radius: 4px;
+        background: linear-gradient(157deg, #f7f8fa 21%, #f2f3f5 60%, #e5e6ec 87%);
+        color: var(--text-3);
+        font-size: 10px;
+        line-height: 10px;
+        font-weight: 500;
+      }
+
+      .panel {
+        width: 1188px;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 2px 24px rgba(0, 0, 0, 0.02);
+      }
+
+      .brand-panel {
+        min-height: 160px;
+        padding: 0 24px;
+        margin-bottom: 16px;
+      }
+
+      .panel-title-row {
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 16px;
+        line-height: 24px;
+        font-weight: 600;
+      }
+
+      .hint-icon {
+        width: 14px;
+        height: 14px;
+        display: inline-block;
+        background: url("./assets/info-icon.svg") center / contain no-repeat;
+      }
+
+      .brand-controls {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .category-select {
+        width: 160px;
+      }
+
+      .category-select .el-input__wrapper {
+        height: 32px;
+        border-radius: 6px;
+        background: var(--page-bg);
+        box-shadow: 0 0 0 1px var(--line) inset;
+        transition: box-shadow 0.16s ease, background 0.16s ease;
+      }
+
+      .category-select .el-select__wrapper {
+        min-height: 32px;
+        border-radius: 6px;
+        background: var(--page-bg);
+        box-shadow: 0 0 0 1px var(--line) inset;
+        transition: box-shadow 0.16s ease, background 0.16s ease;
+      }
+
+      .category-select .el-input__wrapper:hover,
+      .category-select .el-select__wrapper:hover,
+      .category-select .el-select__wrapper.is-hovering {
+        box-shadow: 0 0 0 1px var(--primary-hover) inset;
+      }
+
+      .category-select .el-input__wrapper.is-focus,
+      .category-select .is-focus .el-input__wrapper,
+      .category-select .el-select__wrapper.is-focused {
+        box-shadow: 0 0 0 1px var(--primary) inset !important;
+        background: #fff;
+      }
+
+      .category-select.el-select .el-select__wrapper.is-focused,
+      .category-select.el-select .el-select__wrapper.is-focused.is-hovering {
+        --el-select-input-focus-border-color: var(--primary);
+        --el-border-color-hover: var(--primary);
+        box-shadow: 0 0 0 1px var(--primary) inset !important;
+        background: #fff;
+      }
+
+      .category-select .el-input__inner,
+      .category-select .el-select__placeholder {
+        color: var(--text);
+        font-size: 12px;
+      }
+
+      .category-select .el-select__caret {
+        color: var(--text-3);
+      }
+
+      .category-select .el-input__wrapper.is-focus .el-select__caret,
+      .category-select .is-focus .el-select__caret,
+      .category-select .el-select__wrapper.is-focused .el-select__caret {
+        color: var(--primary) !important;
+      }
+
+      .category-select.el-select .el-select__wrapper.is-focused .el-select__caret {
+        color: var(--primary) !important;
+      }
+
+      .divide {
+        width: 1px;
+        height: 18px;
+        background: var(--line);
+      }
+
+      .switch-label {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        color: var(--text);
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      .el-switch.is-checked .el-switch__core {
+        background: var(--primary);
+        border-color: var(--primary);
+      }
+
+      .date-tabs {
+        display: flex;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+
+      .date-tab {
+        height: 32px;
+        min-width: 58px;
+        padding: 0 16px;
+        border: 1px solid var(--line);
+        border-left: 0;
+        background: #fff;
+        color: var(--text-3);
+        font-size: 14px;
+      }
+
+      .date-tab:first-child {
+        border-left: 1px solid var(--line);
+        border-radius: 4px 0 0 4px;
+      }
+
+      .date-tab:last-child {
+        border-radius: 0 4px 4px 0;
+      }
+
+      .date-tab.active {
+        border-color: var(--primary);
+        background: var(--primary-subtle);
+        color: var(--primary);
+        z-index: 1;
+      }
+
+      .brand-cards {
+        height: 72px;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding-top: 8px;
+        padding-bottom: 24px;
+      }
+
+      .brand-card {
+        height: 64px;
+        width: 220px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 25px 11px 13px;
+        position: relative;
+        cursor: pointer;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        text-align: left;
+      }
+
+      .brand-card:hover {
+        border-color: #ffbf80;
+        background: linear-gradient(245deg, rgba(255, 191, 128, 0.12), rgba(255, 135, 138, 0.12), rgba(255, 51, 102, 0.12), rgba(138, 138, 230, 0.12)), #fff;
+      }
+
+      .brand-card.active {
+        width: 194px;
+        border-color: #ffbf80;
+        background: #fff;
+      }
+
+      .brand-thumb {
+        width: 40px;
+        height: 40px;
+        border-radius: 5px;
+        overflow: hidden;
+        flex: 0 0 auto;
+        background: linear-gradient(245deg, rgba(255, 191, 128, 0.12), rgba(138, 138, 230, 0.12)), #fff;
+      }
+
+      .brand-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .brand-thumb.aggregate {
+        display: grid;
+        place-items: center;
+        background: linear-gradient(245deg, rgba(255, 191, 128, 0.12), rgba(255, 135, 138, 0.12), rgba(255, 51, 102, 0.12), rgba(138, 138, 230, 0.12)), #fff;
+      }
+
+      .brand-thumb.aggregate img {
+        width: 25px;
+        height: 25px;
+      }
+
+      .brand-info {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        white-space: nowrap;
+      }
+
+      .brand-name-small {
+        font-size: 14px;
+        line-height: 22px;
+        font-weight: 600;
+        color: #1e2939;
+      }
+
+      .brand-sub {
+        font-size: 12px;
+        line-height: 16px;
+        color: var(--text-4);
+      }
+
+      .mine-tag {
+        position: absolute;
+        top: -1px;
+        right: -1px;
+        padding: 2px 6px;
+        border-radius: 0 8px 0 8px;
+        background: var(--primary-pale);
+        color: var(--primary);
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      .subscribe-card {
+        width: 172px;
+        height: 64px;
+        overflow: hidden;
+        border: 0;
+        border-radius: 8px;
+        color: #fff;
+        background: url("./assets/subscribe-card.png") center / cover no-repeat;
+        position: relative;
+        display: block;
+        padding: 0;
+        cursor: pointer;
+        text-align: left;
+      }
+
+      .subscribe-card::before {
+        content: none;
+      }
+
+      .subscribe-card > * {
+        position: absolute;
+      }
+
+      .subscribe-copy {
+        left: 13px;
+        top: 10px;
+        width: 113px;
+        display: block;
+        text-align: left;
+      }
+
+      .subscribe-title {
+        display: block;
+        font-size: 14px;
+        line-height: 22px;
+        font-weight: 600;
+        text-align: left;
+      }
+
+      .subscribe-sub {
+        display: block;
+        color: #ffe3c5;
+        font-size: 12px;
+        line-height: 16px;
+        text-align: left;
+      }
+
+      .go-dot {
+        right: 10px;
+        top: 22px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.2);
+        display: grid;
+        place-items: center;
+      }
+
+      .content-panel {
+        min-height: 745px;
+        padding: 0 24px 0;
+        border-radius: 16px;
+      }
+
+      .content-panel .panel-title-row {
+        height: 64px;
+      }
+
+      .filter-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+
+      .filter-chip {
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border-radius: 6px;
+        padding: 0 13px;
+        border: 1px solid var(--line);
+        background: var(--page-bg);
+        color: var(--text-2);
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .filter-chip img {
+        width: 18px;
+        height: 18px;
+        object-fit: contain;
+        flex: 0 0 auto;
+      }
+
+      .filter-chip .diamond-icon {
+        width: 16px;
+        height: 12px;
+        aspect-ratio: 4 / 3;
+        object-fit: contain;
+        overflow: hidden;
+      }
+
+      .filter-chip:hover {
+        border-color: var(--primary-border);
+        background: var(--primary-subtle);
+        color: var(--primary);
+      }
+
+      .filter-chip.active {
+        background: var(--primary-pale);
+        border-color: var(--primary-border);
+        color: var(--primary);
+        font-weight: 600;
+      }
+
+      .filter-chip.dashed {
+        border-style: dashed;
+        background: #fff;
+      }
+
+      .mini-badge {
+        height: 14px;
+        min-width: 28px;
+        padding: 0 4px;
+        border-radius: 4px;
+        background: linear-gradient(-28deg, #4c67ff 7%, #acb5ff 95%);
+        color: #fff;
+        font-size: 10px;
+        line-height: 14px;
+        font-weight: 500;
+        text-align: center;
+      }
+
+      .sortbar {
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-radius: 8px;
+        background: var(--page-bg);
+        padding: 6px 16px;
+        margin-bottom: 16px;
+      }
+
+      .checks {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .checks .el-checkbox {
+        height: 18px;
+        margin: 0;
+        --el-checkbox-checked-bg-color: var(--primary);
+        --el-checkbox-checked-border-color: var(--primary);
+        --el-checkbox-checked-text-color: var(--text-2);
+        --el-checkbox-input-border-color-hover: var(--primary);
+      }
+
+      .checks .el-checkbox__label {
+        color: var(--text-2);
+        font-size: 12px;
+        padding-left: 8px;
+      }
+
+      .checks .el-checkbox__input.is-focus .el-checkbox__inner,
+      .checks .el-checkbox__input.is-checked .el-checkbox__inner,
+      .checks .el-checkbox__inner:hover {
+        border-color: var(--primary);
+      }
+
+      .checks .el-checkbox__input.is-focus .el-checkbox__inner {
+        box-shadow: none;
+        outline: none;
+      }
+
+      .sorts {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .sort-item {
+        border: 0;
+        background: transparent;
+        color: #86919d;
+        font-size: 12px;
+        padding: 0 8px;
+        height: 28px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        cursor: pointer;
+      }
+
+      .sort-caret {
+        width: 8px;
+        height: 8px;
+        display: inline-block;
+        background: currentColor;
+        flex: 0 0 auto;
+        opacity: 0.8;
+        clip-path: polygon(20% 35%, 50% 65%, 80% 35%, 88% 43%, 50% 82%, 12% 43%);
+      }
+
+      .sort-item.active {
+        color: var(--primary);
+      }
+
+      .video-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 16px;
+        position: relative;
+      }
+
+      .video-card {
+        min-width: 0;
+        height: 450px;
+        border: 1px solid #e9ebf0;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fff;
+        transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+        cursor: pointer;
+        position: relative;
+      }
+
+      .video-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary-border);
+        box-shadow: 0 10px 26px rgba(29, 33, 41, 0.08);
+      }
+
+      .hot-badge {
+        position: absolute;
+        left: 10px;
+        top: 10px;
+        z-index: 3;
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        background: #ff4851;
+        backdrop-filter: blur(27px);
+        display: grid;
+        place-items: center;
+      }
+
+      .hot-badge img {
+        width: 14px;
+        height: 14px;
+      }
+
+      .cover {
+        height: 312px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cover img.cover-img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+      }
+
+      .cover::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 70px;
+        background: linear-gradient(181deg, rgba(0, 0, 0, 0) 7%, rgba(0, 0, 0, 0.8) 99%);
+      }
+
+      .creator {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 12px;
+      }
+
+      .creator-avatar {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        flex: 0 0 auto;
+      }
+
+      .creator-text {
+        min-width: 0;
+        flex: 1;
+        color: #fff;
+        font-size: 12px;
+        line-height: 18px;
+      }
+
+      .creator-name {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .creator-meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        color: rgba(255, 255, 255, 0.8);
+        white-space: nowrap;
+      }
+
+      .card-body {
+        height: 138px;
+        padding: 12px 12px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .video-title {
+        color: #333;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .product-line {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .cart-mark {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        background: var(--primary);
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+      }
+
+      .cart-mark img {
+        width: 10px;
+        height: 10px;
+      }
+
+      .product-title {
+        min-width: 0;
+        flex: 1;
+        color: #666;
+        font-size: 12px;
+        line-height: 16px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .card-line {
+        height: 1px;
+        background: rgba(0, 0, 0, 0.06);
+      }
+
+      .metrics {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        white-space: nowrap;
+      }
+
+      .metric {
+        min-width: 52px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .metric-label {
+        color: #666;
+        font-size: 11px;
+        line-height: 16px;
+      }
+
+      .metric-value {
+        color: #333;
+        font-size: 12px;
+        line-height: 12px;
+        font-weight: 500;
+      }
+
+      .pager {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 30px 0;
+      }
+
+      .page-btn {
+        min-width: 32px;
+        height: 32px;
+        border: 1px solid #e9ebf0;
+        border-radius: 2px;
+        background: #fff;
+        color: #333;
+        font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .page-btn.active {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #fff;
+      }
+
+      .page-btn.secondary {
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+
+      .page-btn:disabled {
+        color: #c9cdd4;
+        background: #fff;
+        cursor: not-allowed;
+      }
+
+      .el-select-dropdown,
+      .el-popper.is-light {
+        border-color: var(--line);
+        box-shadow: 0 8px 24px rgba(29, 33, 41, 0.1);
+      }
+
+      .el-popper.is-light .el-popper__arrow::before {
+        border-color: var(--line);
+        background: #fff;
+      }
+
+      .el-select-dropdown__list {
+        padding: 4px 0;
+      }
+
+      .el-select-dropdown__item {
+        height: 44px;
+        padding: 0 16px;
+        color: var(--text-2);
+        font-size: 14px;
+        line-height: 44px;
+      }
+
+      .el-select-dropdown__item.hover,
+      .el-select-dropdown__item.is-hovering,
+      .el-select-dropdown__item:hover {
+        background: var(--primary-subtle);
+        color: var(--text);
+      }
+
+      .el-select-dropdown__item.selected,
+      .el-select-dropdown__item.is-selected {
+        background: var(--primary-subtle);
+        color: var(--primary);
+        font-weight: 600;
+      }
+
+      .el-select-dropdown__item.is-selected.is-hovering {
+        background: var(--primary-subtle);
+        color: var(--primary);
+      }
+
+      .el-select-dropdown__item.is-disabled {
+        color: #a9aeb8;
+      }
+
+      .el-dropdown-menu__item.is-active,
+      .el-dropdown-menu__item:focus,
+      .el-dropdown-menu__item:not(.is-disabled):hover {
+        color: var(--primary);
+        background: var(--primary-subtle);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div class="shell">
+        <header class="topbar">
+          <div class="top-left">
+            <div class="brand">
+              <span class="logo-img" aria-label="蝉圈圈">
+                <img class="logo-mark-real" src="./assets/logo-mark-real.svg" alt="" />
+                <img class="logo-text-real" src="./assets/logo-text-real.svg" alt="" />
+              </span>
+              <div class="product-switch">带货⌄</div>
+            </div>
+            <div class="top-separator"></div>
+            <nav class="nav-tabs">
+              <div v-for="item in topNav" :key="item" class="nav-item" :class="{ active: item === '内容中心' }">
+                {{ item }} <img class="nav-caret" src="./assets/top-caret.svg" alt="" />
+              </div>
+            </nav>
+          </div>
+          <div class="top-right">
+            <div class="org-box">
+              <span class="org-name">厦门立马耀网络科技...</span>
+              <span class="edition">集团版</span>
+            </div>
+            <div class="top-actions">
+              <button class="invite">邀请同事</button>
+              <button class="round-action"><img src="./assets/top-task.svg" alt="" /></button>
+              <button class="round-action"><img src="./assets/top-notify.svg" alt="" /><span class="badge-dot">99+</span></button>
+              <div class="user-avatar"><img src="./assets/top-avatar.png" alt="" /></div>
+            </div>
+          </div>
+        </header>
+
+        <main class="page">
+          <aside class="sidebar">
+            <section class="quick">
+              <div class="quick-title"><span>快捷入口</span><span>⊙</span></div>
+              <div class="quick-grid">
+                <button v-for="item in quickItems" :key="item" class="quick-btn" :class="{ active: item === '数据概览' }">
+                  {{ item }}
+                </button>
+              </div>
+            </section>
+            <div class="side-line"></div>
+            <section class="side-list">
+              <div class="side-main">
+                <span class="side-label"><span class="side-icon"><img class="side-insight-img" src="./assets/side-insight-icon.svg" alt="" /></span>内容洞察</span><span class="side-icon" style="width:12px;height:12px"><img class="arrow-icon" src="./assets/side-arrow.png" alt="" /></span>
+              </div>
+              <div class="side-main">
+                <span class="side-label"><span class="side-icon"><img class="side-ai-img" src="./assets/side-ai-icon.svg" alt="" /></span>AI 创作</span><span class="side-icon" style="width:12px;height:12px"><img class="arrow-icon" src="./assets/side-arrow.png" alt="" /></span><span class="side-new">New</span>
+              </div>
+              <div class="side-main current">
+                <span class="side-label"><span class="side-icon active-content-icon"><img src="./assets/sidebar-content-icon.svg" alt="" /></span>合作内容</span><span class="side-icon" style="width:12px;height:12px;transform:rotate(180deg)"><img class="arrow-icon" src="./assets/side-arrow.png" alt="" /></span>
+              </div>
+              <div class="side-sub">灵感库</div>
+              <div class="side-sub active">竞对内容</div>
+              <div class="side-sub">行业内容</div>
+              <div class="side-sub">订阅品牌</div>
+              <div class="side-main">
+                <span class="side-label"><span class="side-icon"><img class="side-assets-img" src="./assets/side-assets-icon.svg" alt="" /></span>内容资产库</span>
+              </div>
+            </section>
+          </aside>
+
+          <section class="content">
+            <div class="feature-switch">
+              <button class="feature-pill active">
+                <img src="./assets/feature-video.svg" alt="" />
+                带货视频
+              </button>
+              <button class="feature-pill" disabled>
+                <span style="display:inline-flex;align-items:center;gap:4px;">
+                  <span class="live-icon" aria-hidden="true">
+                    <img class="live-top" src="./assets/live-part-top.svg" alt="" />
+                    <img class="live-left" src="./assets/live-part-left.svg" alt="" />
+                    <img class="live-right" src="./assets/live-part-right.svg" alt="" />
+                  </span>
+                  <span style="opacity:.6;">达人直播引流素材</span>
+                </span>
+                <span class="coming">敬请期待</span>
+              </button>
+            </div>
+
+            <section class="panel brand-panel">
+              <div class="panel-title-row">
+                <div class="section-title">竞对品牌 <span class="hint-icon"></span></div>
+                <div class="brand-controls">
+                  <el-select v-model="category" class="category-select" size="small" :teleported="false">
+                    <el-option label="护手霜" value="护手霜"></el-option>
+                    <el-option label="洗衣液" value="洗衣液"></el-option>
+                    <el-option label="香氛护理" value="香氛护理"></el-option>
+                  </el-select>
+                  <div class="divide"></div>
+                  <label class="switch-label">
+                    <el-switch v-model="subcategory" size="small"></el-switch>
+                    开启细分品类
+                  </label>
+                  <div class="date-tabs">
+                    <button v-for="item in dates" :key="item" class="date-tab" :class="{ active: dateRange === item }" @click="dateRange = item">{{ item }}</button>
+                  </div>
+                </div>
+              </div>
+              <div class="brand-cards">
+                <button v-for="brand in brands" :key="brand.id" class="brand-card" :class="{ active: selectedBrand === brand.id }" @click="selectedBrand = brand.id">
+                  <span class="brand-thumb" :class="{ aggregate: brand.aggregate }">
+                    <img :src="brand.logo" alt="" />
+                  </span>
+                  <span class="brand-info">
+                    <span class="brand-name-small">{{ brand.name }}</span>
+                    <span class="brand-sub">{{ brand.sub }}</span>
+                  </span>
+                  <span v-if="brand.mine" class="mine-tag">我的</span>
+                </button>
+                <button class="subscribe-card" @click="subscriptionOpen = !subscriptionOpen">
+                  <span class="subscribe-copy">
+                    <span class="subscribe-title">我的订阅</span>
+                    <span class="subscribe-sub">已订阅 3/5</span>
+                  </span>
+                  <span class="go-dot">›</span>
+                </button>
+              </div>
+            </section>
+
+            <section class="panel content-panel">
+              <div class="panel-title-row">
+                <div class="section-title">竞对内容</div>
+              </div>
+              <div class="filter-row">
+                <button
+                  v-for="filter in filters"
+                  :key="filter.name"
+                  class="filter-chip"
+                  :class="{ active: activeFilter === filter.name }"
+                  @mouseenter="hoverFilter = filter.name"
+                  @mouseleave="hoverFilter = ''"
+                  @click="activeFilter = filter.name"
+                >
+                  <img :src="filterIcon(filter)" alt="" />
+                  {{ filter.name }}
+                  <img v-if="filter.diamond" class="diamond-icon" src="./assets/diamond-16x12.svg" alt="" />
+                </button>
+                <button class="filter-chip dashed" @mouseenter="hoverFilter = '自定义要素'" @mouseleave="hoverFilter = ''" @click="customCount++">
+                  <img src="./assets/plus.svg" alt="" />
+                  自定义要素
+                  <span class="mini-badge">征集</span>
+                </button>
+              </div>
+
+              <div class="sortbar">
+                <div class="checks">
+                  <el-checkbox v-model="checked.low">低分爆款</el-checkbox>
+                  <el-checkbox v-model="checked.hot">热点视频</el-checkbox>
+                  <el-checkbox v-model="checked.image">图文</el-checkbox>
+                </div>
+                <div class="sorts">
+                  <button v-for="sort in sorts" :key="sort" class="sort-item" :class="{ active: activeSort === sort }" @click="activeSort = sort">
+                    <span>{{ sort }}</span><span class="sort-caret" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="video-grid">
+                <article v-for="(video, index) in pageVideos" :key="video.id" class="video-card" @click="selectedVideo = video">
+                  <span v-if="index === 0" class="hot-badge"><img src="./assets/hot-icon.svg" alt="" /></span>
+                  <div class="cover">
+                    <img class="cover-img" :src="video.cover" alt="" />
+                    <div class="creator">
+                      <img class="creator-avatar" src="./assets/avatar.png" alt="" />
+                      <div class="creator-text">
+                        <div class="creator-name">{{ video.creator }}</div>
+                        <div class="creator-meta"><span>粉丝数:1.2w</span><span>2023/10/20</span></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div class="video-title">{{ video.title }}</div>
+                    <div class="product-line">
+                      <span class="cart-mark"><img src="./assets/cart-icon.svg" alt="" /></span>
+                      <span class="product-title">{{ video.product }}</span>
+                    </div>
+                    <div class="card-line"></div>
+                    <div class="metrics">
+                      <div class="metric"><span class="metric-label">点赞数</span><span class="metric-value">1,500.6w</span></div>
+                      <div class="metric"><span class="metric-label">销量</span><span class="metric-value">{{ video.sales }}</span></div>
+                      <div class="metric"><span class="metric-label">曝光量</span><span class="metric-value">1,500w</span></div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="pager">
+                <button class="page-btn" :disabled="page === 1" @click="page--">‹</button>
+                <button v-for="n in [1,2,3,4,5,6,7]" :key="n" class="page-btn" :class="{ active: page === n, secondary: page === 2 && n === 2 }" @click="page = n">{{ n }}</button>
+                <button class="page-btn">...</button>
+                <button class="page-btn" @click="page = 100">100</button>
+                <button class="page-btn" @click="page = Math.min(100, page + 1)">›</button>
+              </div>
+            </section>
+          </section>
+        </main>
+      </div>
+
+      <el-dialog v-model="selectedVideoVisible" title="视频详情" width="420px">
+        <p v-if="selectedVideo" style="margin-top:0;color:#4e5969;line-height:22px">{{ selectedVideo.title }}</p>
+        <template #footer>
+          <el-button @click="selectedVideo = null">关闭</el-button>
+          <el-button type="primary" style="--el-button-bg-color:#ff7752;--el-button-border-color:#ff7752">查看素材</el-button>
+        </template>
+      </el-dialog>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.5.24/dist/vue.global.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/element-plus@2.11.8/dist/index.full.min.js"></script>
+    <script>
+      const { createApp, computed, ref } = Vue;
+
+      createApp({
+        setup() {
+          const topNav = ["达人合作", "内容中心", "指挥中台", "系统配置", "达人通告"];
+          const quickItems = ["数据概览", "工作台", "商品分析", "绩效管理", "达人库", "订单管理"];
+          const dates = ["近N天", "近30天", "周", "月"];
+          const dateRange = ref("周");
+          const category = ref("护手霜");
+          const subcategory = ref(true);
+          const selectedBrand = ref("aggregate");
+          const subscriptionOpen = ref(false);
+          const activeFilter = ref("视频列表");
+          const hoverFilter = ref("");
+          const activeSort = ref("销量");
+          const customCount = ref(0);
+          const checked = ref({ low: true, hot: false, image: false });
+          const page = ref(1);
+          const selectedVideo = ref(null);
+
+          const selectedVideoVisible = computed({
+            get: () => !!selectedVideo.value,
+            set: (value) => {
+              if (!value) selectedVideo.value = null;
+            }
+          });
+
+          const brands = [
+            { id: "aggregate", name: "品牌聚合", sub: "聚合 3个已监控品牌", logo: "./assets/brand-aggregate-icon.svg", aggregate: true },
+            { id: "huke-1", name: "乎刻", sub: "主营类目: 手部护理", logo: "./assets/brand-logo.png", mine: true },
+            { id: "huke-2", name: "乎刻", sub: "主营类目: 手部护理", logo: "./assets/brand-logo.png" }
+          ];
+
+          const filters = [
+            { name: "视频列表", icon: "./assets/filter-video.svg", activeIcon: "./assets/filter-active-video.svg" },
+            { name: "内容类型", icon: "./assets/filter-content.svg", activeIcon: "./assets/filter-active-content.svg" },
+            { name: "受众人群", icon: "./assets/filter-audience.svg", activeIcon: "./assets/filter-active-audience.svg" },
+            { name: "痛点场景", icon: "./assets/filter-pain.svg", activeIcon: "./assets/filter-active-pain.svg" },
+            { name: "主推卖点", icon: "./assets/filter-sell.svg", activeIcon: "./assets/filter-active-sell.svg" },
+            { name: "黄金开头", icon: "./assets/filter-opening.svg", activeIcon: "./assets/filter-active-opening.svg" },
+            { name: "卖点可视化", icon: "./assets/filter-visual.svg", activeIcon: "./assets/filter-active-visual.svg" },
+            { name: "信任背书", icon: "./assets/filter-trust.svg", activeIcon: "./assets/filter-active-trust.svg" },
+            { name: "行动指令", icon: "./assets/filter-action.svg", activeIcon: "./assets/filter-active-action.svg" },
+            { name: "达人人设", icon: "./assets/filter-persona.svg", activeIcon: "./assets/filter-active-persona.svg", diamond: true }
+          ];
+
+          const sorts = ["点赞数", "评论数", "转发数", "销量", "销售额"];
+          const videos = [
+            { id: 1, cover: "./assets/cover-1.png", creator: "董帆小乐乐虽然大概率不会这么长的名字", title: "能从暴雨中走出来的靠的从来不是伞173压御姐 #黑色系 #走路带风", product: "活力28 山茶花香留香洗衣液2kg*1袋 持久香氛去污护色 低价好物", sales: "500w+" },
+            { id: 2, cover: "./assets/cover-2.png", creator: "董帆小乐乐虽然大概率不会这么长的名字", title: "能从暴雨中走出来的靠的从来不是伞173压御姐 #黑色系 #走路带风", product: "活力28 山茶花香留香洗衣液2kg*1袋 持久香氛去污护色 低价好物", sales: "33w-45w" },
+            { id: 3, cover: "./assets/cover-3.png", creator: "董帆小乐乐虽然大概率不会这么长的名字", title: "能从暴雨中走出来的靠的从来不是伞173压御姐 #黑色系 #走路带风", product: "活力28 山茶花香留香洗衣液2kg*1袋 持久香氛去污护色 低价好物", sales: "33w-45w" },
+            { id: 4, cover: "./assets/cover-4.png", creator: "董帆小乐乐虽然大概率不会这么长的名字", title: "能从暴雨中走出来的靠的从来不是伞173压御姐 #黑色系 #走路带风", product: "活力28 山茶花香留香洗衣液2kg*1袋 持久香氛去污护色 低价好物", sales: "500w+" },
+            { id: 5, cover: "./assets/cover-5.png", creator: "董帆小乐乐虽然大概率不会这么长的名字", title: "能从暴雨中走出来的靠的从来不是伞173压御姐 #黑色系 #走路带风", product: "活力28 山茶花香留香洗衣液2kg*1袋 持久香氛去污护色 低价好物", sales: "500w+" }
+          ];
+
+          const pageVideos = computed(() => videos);
+          const filterIcon = (filter) => (activeFilter.value === filter.name || hoverFilter.value === filter.name ? filter.activeIcon : filter.icon);
+
+          return {
+            topNav,
+            quickItems,
+            dates,
+            dateRange,
+            category,
+            subcategory,
+            selectedBrand,
+            subscriptionOpen,
+            activeFilter,
+            hoverFilter,
+            activeSort,
+            customCount,
+            checked,
+            page,
+            brands,
+            filters,
+            sorts,
+            pageVideos,
+            filterIcon,
+            selectedVideo,
+            selectedVideoVisible
+          };
+        }
+      }).use(ElementPlus).mount("#app");
+    </script>
+  </body>
+</html>
